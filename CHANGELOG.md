@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
+### Fixed
+
+- Lua error when the game hides a unit's class, name, level, or guild from addons;
+  such units are skipped.
+
 ## [0.2.1] - 2026-11-27
 
 ### Changed
