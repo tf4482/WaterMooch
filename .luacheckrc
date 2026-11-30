@@ -36,6 +36,7 @@ read_globals = {
   "GetMaxLevelForPlayerExpansion",
   "GetUnitName",
   "IsAltKeyDown",
+  "issecretvalue",
   "RAID_CLASS_COLORS",
   "SendChatMessage",
   "strtrim",

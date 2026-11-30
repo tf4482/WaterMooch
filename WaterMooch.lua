@@ -105,6 +105,9 @@ for index = 1, ROWS do
   rows[index] = row
 end
 
+-- secret value check; never secret on clients without the API
+local IsSecret = issecretvalue or function() return false end
+
 -- remember a unit if it is a visible, friendly mage other than the player
 local function See(unit)
   if not unit or InCombatLockdown() or not UnitExists(unit) or not UnitIsPlayer(unit)
@@ -112,13 +115,17 @@ local function See(unit)
     return
   end
   local _, class = UnitClass(unit)
-  local name = GetUnitName(unit, true)
-  if class == "MAGE" and name then
-    -- -1 means far above the player's level
-    local level = UnitLevel(unit)
-    seen[name] = { time = GetTime(), level = level < 0 and math.huge or level, guild = GetGuildInfo(unit) }
-    ns.Debug("seen " .. name .. " (" .. unit .. ")")
+  -- secret even out of combat: not comparable
+  if IsSecret(class) or class ~= "MAGE" then
+    return
   end
+  local name, level, guild = GetUnitName(unit, true), UnitLevel(unit), (GetGuildInfo(unit))
+  if IsSecret(name) or IsSecret(level) or IsSecret(guild) or not name then
+    return
+  end
+  -- -1 means far above the player's level
+  seen[name] = { time = GetTime(), level = level < 0 and math.huge or level, guild = guild }
+  ns.Debug("seen " .. name .. " (" .. unit .. ")")
 end
 
 -- fill the rows with the names and show the window, or hide it when empty
